@@ -129,7 +129,7 @@
     <div class="eyebrow">Naval Pursuit</div>
     <h1>Privacy Policy</h1>
     <p>Naval Pursuit is built to need as little about you as possible: no accounts, no ads, and sectors are deleted from the server when the battle ends. This page explains what it does collect and why.</p>
-    <div class="updated">Last updated: November 8, 2026</div>
+    <div class="updated">Last updated: December 9, 2026</div>
   </div>
 </header>
 
@@ -177,6 +177,7 @@
         <tr><td>Gameplay</td><td>Your grid size choice, ship placements, shots, ready signals, quick comms lines and emoji, and the stats the game keeps (shots, hits, ships sunk).</td><td>To run the game and show the results to everyone in the sector.</td></tr>
         <tr><td>Seat credentials</td><td>Random identifiers the server issues when you join.</td><td>So you can reconnect to your seat if you close the app or lose signal. They aren't linked to who you are.</td></tr>
         <tr><td>Notification address</td><td>Only if you turn notifications on: an identifier from Google's Firebase service that lets us reach your device.</td><td>To tell you when it's your turn and about other sector events. See <a href="#notifications">Notifications</a>.</td></tr>
+        <tr><td>Install ID and platform</td><td>A random ID your browser or app makes for itself the first time you play, and which kind of client you're using (for example iPhone browser, home-screen web app or Android app).</td><td>So we can count how many different people play, how often and on what, without knowing who anyone is. The server stores the ID only in scrambled (hashed) form, never shows it to other players, and never links it to your callsign. Clearing the app's data or the site's storage makes a new one. See <a href="#analytics">Analytics</a>.</td></tr>
         <tr><td>IP address</td><td>The network address your connection comes from.</td><td>To keep the service running and protect it from abuse.</td></tr>
       </tbody>
     </table>
@@ -214,7 +215,8 @@
     </ul>
 
     <h2 id="analytics"><span class="n">06</span>Analytics</h2>
-    <p><strong>The web app has no analytics and no tracking cookies.</strong></p>
+    <p><strong>The web app has no third-party analytics and no tracking cookies.</strong></p>
+    <p><strong>Usage statistics (web and Android).</strong> Our game server keeps an anonymous summary of each game when it ends: when it was created, started and finished, how it ended, the number of rounds and shots, the grid size, how many players took part, and for each player the scrambled install ID and platform described in <a href="#collect">What we collect</a>. It also counts how many games and players are online each hour. Summaries contain no callsigns, chat, ship positions, notification addresses or IP addresses. We use them only to see how much the game is played and on which platforms, for example in a weekly summary emailed to us (through the Web3Forms email service). They're never shared with other players or used for advertising.</p>
     <p><strong>The Android app</strong> includes Google Analytics for Firebase, to help us see how many people play, which devices and Android versions to support, and how the app is used. Firebase collects this automatically, and it can include an app instance ID, your device model, Android version, app version, language, an approximate location (country or region, worked out from your IP address), and events such as the first time you open the app and how long sessions last. We look at this in aggregate. We don't use it to identify you, don't combine it with your callsign or game data, and don't use it for advertising. The app doesn't collect your device's advertising ID, and ad personalisation is turned off.</p>
     <p>Google processes this data under its own terms. See <a href="https://policies.google.com/privacy">Google's Privacy Policy</a> and <a href="https://firebase.google.com/support/privacy">Privacy and Security in Firebase</a>.</p>
 
@@ -228,7 +230,7 @@
     <p>We don't sell or rent personal information, and we don't share it for advertising.</p>
 
     <h2 id="retention"><span class="n">08</span>How long it's kept</h2>
-    <p>We don't keep a database of players, accounts or past games. Everything about a sector lives on the server only while that sector exists, and the server deletes it automatically:</p>
+    <p>We don't keep a database of players or accounts, or the contents of past games. Everything about a sector lives on the server only while that sector exists, and the server deletes it automatically:</p>
     <div class="scroll">
     <table class="table">
       <thead><tr><th>Sector state</th><th>Deleted after</th></tr></thead>
@@ -240,7 +242,7 @@
       </tbody>
     </table>
     </div>
-    <p>A host can also delete their sector at any time. When a sector is deleted, everything about it goes with it. Server logs are kept briefly and deleted automatically. Data stored on your device stays until you clear it. Firebase keeps analytics data according to Google's retention settings.</p>
+    <p>A host can also delete their sector at any time. When a sector is deleted, everything about it goes with it. Server logs are kept briefly and deleted automatically. The anonymous usage summaries described in <a href="#analytics">Analytics</a> are kept for up to 400 days and then deleted automatically. Data stored on your device stays until you clear it. Firebase keeps analytics data according to Google's retention settings.</p>
 
     <h2 id="permissions"><span class="n">09</span>Permissions</h2>
     <h3>Android app</h3>
