@@ -98,6 +98,9 @@
   .btn-ghost { border-color: #475569; background: rgba(100, 116, 139, 0.15); color: var(--text); }
   .btn-ghost:hover { background: rgba(100, 116, 139, 0.28); color: var(--text); }
   .btn-primary:hover { color: var(--green-hover); }
+  /* Google Play badge: the artwork is Google's, so scale it but don't restyle it */
+  .gplay { display: inline-block; line-height: 0; border-radius: 6px; }
+  .gplay img { width: auto; height: 50px; }
 
   /* Hero */
   .hero { padding: 72px 0 96px; overflow: hidden; position: relative; }
@@ -108,7 +111,7 @@
   .hero .wrap { display: grid; grid-template-columns: 1fr 1.15fr; gap: 56px; align-items: center; }
   .hero h1 { font: 700 clamp(34px, 5.4vw, 58px)/1.08 var(--mono); letter-spacing: 0.02em; margin: 18px 0 20px; }
   .hero h1 em { font-style: normal; color: var(--green-hi); text-shadow: 0 0 24px rgba(43, 227, 107, 0.35); }
-  .hero .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+  .hero .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 13px; margin-top: 30px; }
   .hero .note { margin: 18px 0 0; font: 600 12px/1.4 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); display: flex; align-items: center; gap: 10px; }
   .hero .note::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); }
 
@@ -205,26 +208,25 @@
   .faq { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-top: 40px; }
   .faq h3 { font: 700 16px var(--mono); letter-spacing: 0.03em; margin: 0 0 8px; }
 
-  /* Android early access sign-up */
-  .beta { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
-  .beta .lede { margin: 0; }
-  .beta ol { color: var(--muted); padding-left: 20px; margin: 18px 0 0; }
-  .beta ol li { margin: 6px 0; }
-  .beta-form label { display: block; font: 600 12px var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
-  .beta-form input {
+  /* Feedback and contact form */
+  .contact { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+  .contact .lede { margin: 0; }
+  .contact-form label { display: block; font: 600 12px var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+  .contact-form input, .contact-form select, .contact-form textarea {
     width: 100%; margin: 0 0 18px; padding: 12px 14px; border-radius: 6px;
     border: 1px solid #475569; background: #020617; color: var(--text); font: 16px var(--sans);
   }
-  .beta-form input:focus { outline: none; border-color: var(--green); box-shadow: 0 0 0 3px var(--green-soft); }
-  .beta-form .hint { margin: -12px 0 18px; font-size: 13px; color: var(--dim); }
-  .beta-form .btn { cursor: pointer; }
-  .beta-form .btn:disabled { opacity: 0.6; cursor: wait; }
-  .beta-form .trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-  .beta-form .status { margin: 16px 0 0; font-size: 15px; }
-  .beta-form .status:empty { display: none; }
-  .beta-form .status.ok { color: var(--green); }
-  .beta-form .status.err { color: #f87171; }
-  .beta-form .fallback { margin: 16px 0 0; font-size: 14px; color: var(--muted); }
+  .contact-form textarea { display: block; min-height: 140px; resize: vertical; }
+  .contact-form input:focus, .contact-form select:focus, .contact-form textarea:focus { outline: none; border-color: var(--green); box-shadow: 0 0 0 3px var(--green-soft); }
+  .contact-form .hint { margin: -12px 0 18px; font-size: 13px; color: var(--dim); }
+  .contact-form .btn { cursor: pointer; }
+  .contact-form .btn:disabled { opacity: 0.6; cursor: wait; }
+  .contact-form .trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .contact-form .status { margin: 16px 0 0; font-size: 15px; }
+  .contact-form .status:empty { display: none; }
+  .contact-form .status.ok { color: var(--green); }
+  .contact-form .status.err { color: #f87171; }
+  .contact-form .fallback { margin: 16px 0 0; font-size: 14px; color: var(--muted); }
 
   /* About */
   .about p { color: var(--muted); max-width: 720px; margin: 18px 0 0; }
@@ -233,7 +235,7 @@
   .final { text-align: center; }
   .final .logo-anim { margin: 0 auto 8px; width: 160px; }
   .final .lede { margin: 0 auto; }
-  .final .cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 28px; }
+  .final .cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 13px; margin-top: 28px; }
 
   footer { border-top: 1px solid var(--line); padding: 34px 0; color: var(--dim); font-size: 14px; }
   footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; }
@@ -246,7 +248,7 @@
     .hero { padding-top: 48px; }
     .hero .wrap, .puzzle { grid-template-columns: 1fr; gap: 40px; }
     .phone { right: -6px; bottom: -40px; width: 34%; }
-    .steps, .features, .gallery, .faq, .beta { grid-template-columns: 1fr; }
+    .steps, .features, .gallery, .faq, .contact { grid-template-columns: 1fr; }
     .hero .logo-anim { width: 160px; }
     footer .links { margin-left: 0; }
     .stats .wrap { grid-template-columns: repeat(2, 1fr); }
@@ -275,6 +277,7 @@
       <a href="#features">Features</a>
       <a href="#faq">FAQ</a>
       <a href="#about">About</a>
+      <a href="#feedback">Feedback</a>
       <a class="play" data-play href="#">Play now</a>
     </div>
   </div>
@@ -294,8 +297,9 @@
       <div class="cta">
         <a class="btn btn-primary" data-play href="#">Play now</a>
         <a class="btn btn-ghost" href="#how">How it works</a>
+        <a class="gplay" href="https://play.google.com/store/apps/details?id=com.navalpursuit.app"><img src="img/google-play-badge.png" width="478" height="142" alt="Get it on Google Play"></a>
       </div>
-      <p class="note">Play in your browser · <a href="#android">Android early access open</a></p>
+      <p class="note">Play in your browser or on Android</p>
     </div>
     <div class="shots" data-sea-avoid>
       <div class="radar" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -454,33 +458,9 @@
       </div>
       <div class="card">
         <h3>Is there a mobile app?</h3>
-        <p>An Android app is in early access testing, and you can <a href="#android">sign up to join the testers</a>. Naval Pursuit can also be installed as a Progressive Web App (PWA) on Google Chrome and Safari.</p>
+        <p>Yes. The Android app is <a href="https://play.google.com/store/apps/details?id=com.navalpursuit.app">out now on Google Play</a>. Naval Pursuit can also be installed as a Progressive Web App (PWA) on Google Chrome and Safari.</p>
       </div>
     </div>
-  </div>
-</section>
-
-<section id="android">
-  <div class="wrap beta">
-    <div>
-      <div class="eyebrow">Android early access</div>
-      <h2>Join the test fleet</h2>
-      <p class="lede">The Naval Pursuit Android app is in early access testing on Google Play. Want to try it before everyone else? Sign up to be added to the testing group.</p>
-      <ol>
-        <li>Fill in the form.</li>
-        <li>Hit sign up. I'll add your Google account to the testers list.</li>
-        <li>You'll get a link to install the app from Google Play.</li>
-      </ol>
-    </div>
-    <form class="card beta-form" id="beta-form" novalidate>
-      <label for="beta-email">Google account email</label>
-      <input id="beta-email" name="email" type="email" autocomplete="email" required placeholder="you@gmail.com">
-      <p class="hint">The address you use for Google Play on your Android phone.</p>
-      <div class="trap" aria-hidden="true"><label for="beta-botcheck">Leave this empty</label><input id="beta-botcheck" name="botcheck" type="checkbox" tabindex="-1" autocomplete="off"></div>
-      <button class="btn btn-primary" type="submit">Sign up</button>
-      <p class="status" id="beta-status" role="status" aria-live="polite"></p>
-      <p class="fallback">Trouble signing up? Email <a data-beta-mail href="mailto:navalpursuitdev@gmail.com">navalpursuitdev@gmail.com</a> with the subject "Android early access".</p>
-    </form>
   </div>
 </section>
 
@@ -495,7 +475,35 @@
   </div>
 </section>
 
-<section class="final">
+<section id="feedback" class="grid-bg">
+  <div class="wrap contact">
+    <div>
+      <div class="eyebrow">Feedback &amp; contact</div>
+      <h2>Send a transmission</h2>
+      <p class="lede">Found a bug, have an idea, or just want to say how your last battle went? Send me a message. It comes straight to my inbox.</p>
+    </div>
+    <form class="card contact-form" id="contact-form" novalidate>
+      <label for="contact-topic">What's it about?</label>
+      <select id="contact-topic" name="topic">
+        <option>Feedback</option>
+        <option>Bug report</option>
+        <option>Question</option>
+        <option>Something else</option>
+      </select>
+      <label for="contact-message">Message</label>
+      <textarea id="contact-message" name="message" required maxlength="5000" placeholder="For a bug, tell me what happened and which device or browser you were using."></textarea>
+      <label for="contact-email">Your email (optional)</label>
+      <input id="contact-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" aria-describedby="contact-email-hint">
+      <p class="hint" id="contact-email-hint">Only needed if you'd like a reply. See the <a href="privacy.html#collect">Privacy Policy</a>.</p>
+      <div class="trap" aria-hidden="true"><label for="contact-botcheck">Leave this empty</label><input id="contact-botcheck" name="botcheck" type="checkbox" tabindex="-1" autocomplete="off"></div>
+      <button class="btn btn-primary" type="submit">Send message</button>
+      <p class="status" id="contact-status" role="status" aria-live="polite"></p>
+      <p class="fallback">Prefer email? Write to <a href="mailto:navalpursuitdev@gmail.com?subject=Naval%20Pursuit%20feedback">navalpursuitdev@gmail.com</a>.</p>
+    </form>
+  </div>
+</section>
+
+<section class="final" id="android">
   <div class="wrap">
     <div class="logo-anim">
       <img class="ship" src="img/logo-ship.svg" alt="">
@@ -505,6 +513,7 @@
     <div class="cta">
       <a class="btn btn-primary" data-play data-path="?mode=create" href="#">Create a sector</a>
       <a class="btn btn-ghost" data-play href="#">Join a game</a>
+      <a class="gplay" href="https://play.google.com/store/apps/details?id=com.navalpursuit.app"><img src="img/google-play-badge.png" width="478" height="142" alt="Get it on Google Play"></a>
     </div>
   </div>
 </section>
@@ -513,7 +522,9 @@
   <div class="wrap">
     <span class="brand"><img src="img/logo-horizontal.svg" alt="Naval Pursuit" width="109" height="26"></span>
     <span>© 2025–2026 Matthew Sandau. All rights reserved.</span>
+    <span>Google Play and the Google Play logo are trademarks of Google LLC.</span>
     <div class="links">
+      <a href="#feedback">Feedback</a>
       <a href="privacy.html">Privacy Policy</a>
     </div>
   </div>
@@ -557,20 +568,14 @@
     });
   })();
 
-  // Android early access sign-up: sent to navalpursuitdev@gmail.com through
+  // Feedback and contact form: sent to navalpursuitdev@gmail.com through
   // Web3Forms (web3forms.com). The access key is public by design: it only
   // lets this form deliver to that inbox.
   (function () {
     var ACCESS_KEY = '0c89034b-122d-4420-9e30-e2453c411061';
-    var TO = 'navalpursuitdev@gmail.com';
-    var SUBJECT = 'Android early access';
-    var form = document.getElementById('beta-form');
-    var status = document.getElementById('beta-status');
+    var form = document.getElementById('contact-form');
+    var status = document.getElementById('contact-status');
     var button = form.querySelector('button[type="submit"]');
-
-    document.querySelectorAll('[data-beta-mail]').forEach(function (a) {
-      a.href = 'mailto:' + TO + '?subject=' + encodeURIComponent(SUBJECT);
-    });
 
     function show(text, kind) {
       status.textContent = text;
@@ -579,29 +584,34 @@
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var email = form.email;
+      var email = form.email, message = form.message, topic = form.topic.value;
+      message.value = message.value.trim();
+      if (!message.checkValidity()) { message.reportValidity(); message.focus(); return; }
       if (!email.checkValidity()) { email.reportValidity(); email.focus(); return; }
       if (form.botcheck.checked) return;
+
+      var data = {
+        access_key: ACCESS_KEY,
+        subject: 'Naval Pursuit: ' + topic,
+        from_name: 'Naval Pursuit site',
+        topic: topic,
+        message: message.value
+      };
+      if (email.value.trim()) data.email = email.value.trim();
 
       button.disabled = true;
       show('Sending…');
       fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({
-          access_key: ACCESS_KEY,
-          subject: SUBJECT,
-          from_name: 'Naval Pursuit site',
-          email: email.value.trim(),
-          message: 'Please add this Google account to the Naval Pursuit Android testing group: ' + email.value.trim()
-        })
+        body: JSON.stringify(data)
       }).then(function (res) {
         return res.json().then(function (data) {
           if (!res.ok || !data.success) throw new Error(data.message || 'Request failed');
         });
       }).then(function () {
         form.reset();
-        show("You're on the list. I'll add you to the testers group and you'll get a Google Play link soon.", 'ok');
+        show("Message sent. Thanks for getting in touch!", 'ok');
       }).catch(function () {
         show("That didn't go through. Please try again, or email the address below.", 'err');
       }).then(function () {
